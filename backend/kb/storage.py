@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from kb.config import settings
+from kb import config
 from kb.models import SourceMetadata
 
 
 # --- Raw source helpers ---
 
 def raw_source_dir(source_id: str) -> Path:
-    return settings.knowledge_base_dir / "raw" / source_id
+    return config.settings.knowledge_base_dir / "raw" / source_id
 
 
 def write_raw_source(source_id: str, text: str, metadata: SourceMetadata) -> None:
@@ -31,8 +31,8 @@ def read_source_metadata(source_id: str) -> SourceMetadata:
 # --- Wiki page helpers ---
 
 def _wiki_path(relative_path: str) -> Path:
-    # Resolve against wiki/ — callers pass paths like "concepts/machine-learning.md"
-    return settings.knowledge_base_dir / "wiki" / relative_path
+    # Callers pass paths like "concepts/machine-learning.md"
+    return config.settings.knowledge_base_dir / "wiki" / relative_path
 
 
 def write_wiki_page(relative_path: str, content: str) -> None:
@@ -49,7 +49,7 @@ def read_wiki_page(relative_path: str) -> str:
 
 
 def read_index() -> str:
-    return (_wiki_path("index.md")).read_text(encoding="utf-8")
+    return _wiki_path("index.md").read_text(encoding="utf-8")
 
 
 def write_index(content: str) -> None:
