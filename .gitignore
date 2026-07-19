@@ -1,0 +1,16 @@
+# Python
+backend/.venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# SQLite — binary and reconstructible, no value in git
+knowledge-base/db/
+
+# Secrets
+.env
